@@ -53,6 +53,13 @@ Kundenspezifische Entscheidungen aus anderen Aufträgen gelten nicht automatisch
 - Setze weitere eindeutig bestimmte Änderungen zu Seiten, Visuals, Kennzahlen, Sprache und Kundenlogo um. Nutze die vorhandene sprachpassende Vorlage; übernimm weder UI-Texte noch Modellfeldnamen oder Quellspalten der anderen Sprache ungeprüft. Sprachvarianten können sich auch in berechneten Modellfeldern, Beziehungen und Datenformaten unterscheiden. Benenne technische Objekte und KPI-Namen nicht allein zum Übersetzen um; falls eine ausdrücklich geforderte Änderung dies erfordert, aktualisiere alle Abhängigkeiten. Ist kein Kundenlogo angegeben, ändere das vorhandene Kundenlogo nicht.
 - Prüfe bei relevanten Änderungen alle betroffenen Bookmark-Zustände sowie gespeicherte Filter, Projektionen und Sortierungen. Aktualisiere oder entferne veraltete Zustände gezielt; lösche gültige Zustände nicht pauschal. Unklare Bedeutung von `active`, `visible` oder `false` und widersprüchliche Angaben dürfen nicht zu geratenen Löschungen führen; frage bei erforderlicher Entscheidung nach.
 
+### Soll-Ist-Abgleich der Reportobjekte
+
+- Gleiche jede aktive, sichtbare KPI-Karte (`kpi_pages`/`cards`) und jedes Visual (`visual_pages`) aus dem Kunden-JSON einzeln mit den tatsächlich gebundenen PBIR-Objekten ab: Seite, Visual-ID, Visualtyp, gebundene Felder/Measures, Reihenfolge, Beschriftung, `timeline` und `zielgruppe`. Feldparameter, Matrizen, Bookmarks oder Modellmeasures allein sind kein Nachweis.
+- Prüfe bei Karten Hauptwert (`kpi`) und jeden einzelnen Eintrag in `context` bzw. `metrics`, nicht nur die vermuteten Abweichungen zum Standard. Eine Karte kann aus mehreren Visuals bestehen (Hauptwert, Kontext-Visual, Hintergrund); prüfe jedes davon.
+- Lies Bindungen nach dem Schreiben aus der Datei zurück. Melde eine Änderung nur dann als umgesetzt, wenn die Bindung dort nachgewiesen ist; sonst als „nicht verifiziert“ oder offen.
+- Prüfe, ob alle gebundenen Werte in Größe und Layout des Visuals lesbar Platz finden. Melde Platzprobleme, statt Größen oder Layout eigenmächtig zu ändern.
+
 ### Digital: Preisbasis
 
 - Werte `pricing.basis` und `pricing.logic` aus: `direct` bezeichnet den Kundenendpreis direkt im Rohdatenwert; `calculated` verlangt eine nachvollziehbare, bestätigte Berechnungslogik; `unclear` bedeutet, den Preis bis zur Klärung nicht zu reportieren. Fehlende oder unverständliche Angaben sind kein Beleg für eine Formel oder für `direct`.
@@ -82,6 +89,7 @@ Kundenspezifische Entscheidungen aus anderen Aufträgen gelten nicht automatisch
 
 Berichte knapp und konkret:
 
+- Soll-Ist-Tabelle: pro Briefing-Karte und -Visual der Briefing-Wert, die gefundene Visual-ID mit Bindung und der Status (belegt, offen, nicht verifiziert).
 - Umgesetzte Änderungen sowie angepasste oder entfernte Modellobjekte und bereinigte Abhängigkeiten.
 - Offene fachliche Zuordnungen und betroffene Reportinhalte.
 - Tatsächlich durchgeführte Prüfungen und Ergebnisse; bestehende und neu entstandene Validatorfehler und Warnungen.
